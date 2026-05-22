@@ -1,0 +1,77 @@
+{
+  "livres": [
+    {
+      "id": "2",
+      "titre": "Dune",
+      "auteur": "Frank Herbert",
+      "genre": "Science-fiction",
+      "description": "Sur la planète désertique Arrakis, seule source de l'épice la plus précieuse de l'univers, Paul Atréides se retrouve au cœur d'un conflit galactique. Une épopée monumentale mêlant politique, religion, écologie et destinée humaine dans un univers SF d'une richesse inégalée.",
+      "couverture": "https://covers.openlibrary.org/b/id/12010893-L.jpg",
+      "aLire": false
+    },
+    {
+      "id": "3",
+      "titre": "Les Misérables",
+      "auteur": "Victor Hugo",
+      "genre": "Drame",
+      "description": "Jean Valjean, ancien forçat en quête de rédemption, est traqué sans relâche par l'inspecteur Javert. Au milieu du Paris du XIXe siècle, Hugo peint une fresque humaine bouleversante sur la misère, la justice sociale et la grâce. Un monument de la littérature française.",
+      "couverture": "https://covers.openlibrary.org/b/id/9819493-L.jpg",
+      "aLire": false
+    },
+    {
+      "id": "4",
+      "titre": "Le Seigneur des Anneaux",
+      "auteur": "J.R.R. Tolkien",
+      "genre": "Fantasy",
+      "description": "Frodon Sacquet et ses compagnons se lancent dans une quête périlleuse pour détruire l'Anneau Unique et sauver la Terre du Milieu des griffes du Seigneur des Ténèbres Sauron. L'œuvre fondatrice de la fantasy moderne, d'une profondeur mythologique sans pareille.",
+      "couverture": "https://covers.openlibrary.org/b/id/9255566-L.jpg",
+      "aLire": false
+    },
+    {
+      "id": "5",
+      "titre": "1984",
+      "auteur": "George Orwell",
+      "genre": "Science-fiction",
+      "description": "Dans un futur totalitaire, Winston Smith travaille au Ministère de la Vérité, réécriture l'histoire selon les ordres du Parti. Sa rencontre avec Julia déclenche une rébellion désespérée contre Big Brother. Un chef-d'œuvre dystopique d'une actualité troublante.",
+      "couverture": "https://covers.openlibrary.org/b/id/8575708-L.jpg",
+      "aLire": false
+    },
+    {
+      "id": "6",
+      "titre": "Madame Bovary",
+      "auteur": "Gustave Flaubert",
+      "genre": "Classique",
+      "description": "Emma Bovary, épouse d'un médecin de province, s'ennuie profondément de sa vie monotone et cherche à fuir dans des amours romanesques et le luxe. Flaubert dépeint avec une précision chirurgicale la désillusion et le romantisme exacerbé. Un roman fondateur du réalisme littéraire.",
+      "couverture": "https://covers.openlibrary.org/b/id/10527843-L.jpg",
+      "aLire": false
+    },
+    {
+      "id": "7",
+      "titre": "Crime et Châtiment",
+      "auteur": "Fiodor Dostoïevski",
+      "genre": "Drame",
+      "description": "Raskolnikov, étudiant pauvre à Saint-Pétersbourg, commet un meurtre qu'il croit justifié par sa théorie du surhomme. Mais la culpabilité ronge progressivement son âme. Dostoïevski plonge le lecteur dans un vertige psychologique intense sur le bien, le mal et la rédemption.",
+      "couverture": "https://covers.openlibrary.org/b/id/8476067-L.jpg",
+      "aLire": false
+    },
+    {
+      "id": "8",
+      "titre": "Harry Potter à l'École des Sorciers",
+      "auteur": "J.K. Rowling",
+      "genre": "Fantasy",
+      "description": "Harry Potter, orphelin élevé par des oncle et tante malveillants, découvre le jour de ses onze ans qu'il est un sorcier et entre à Poudlard, l'école de magie. Une aventure magique inoubliable qui a captivé des millions de lecteurs à travers le monde entier.",
+      "couverture": "https://covers.openlibrary.org/b/id/10110415-L.jpg",
+      "aLire": false
+    },
+    {
+      "titre": "bfxbsb",
+      "auteur": "ngdws,",
+      "genre": "Science-fiction",
+      "description": "ngfcdr ul;ht",
+      "couverture": "https://th.bing.com/th/id/R.29b3c03e58fc71ad44069a576cd0a2bb?rik=luiW2%2b2zMFbKig&pid=ImgRaw&r=0",
+      "aLire": false,
+      "id": "Ba_-ze75kDM"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}

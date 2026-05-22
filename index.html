@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LireMonde — Votre bibliothèque numérique</title>
+  <meta name="description" content="LireMonde - Explorez, découvrez et gérez votre liste de lecture en ligne." />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Favicon emoji -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav id="navbar" role="navigation" aria-label="Navigation principale">
+    <div class="nav-inner">
+
+      <!-- Logo -->
+      <div class="nav-logo">
+        <div class="nav-logo-icon">📚</div>
+        <span class="nav-logo-text">Lire<span>Monde</span></span>
+      </div>
+
+      <!-- Barre de recherche globale -->
+      <div class="nav-search">
+        <span class="nav-search-icon">🔍</span>
+        <input
+          type="search"
+          class="search-sync"
+          placeholder="Rechercher un titre, un auteur…"
+          aria-label="Recherche globale"
+          id="barre-recherche"
+        />
+      </div>
+
+      <!-- Liens de navigation -->
+      <ul class="nav-links" role="list">
+        <li>
+          <button class="nav-link active" data-page="accueil" aria-current="page">
+            🏠 Accueil
+          </button>
+        </li>
+        <li>
+          <button class="nav-link" data-page="alire">
+            🔖 À lire
+            <span class="nav-badge" id="nav-badge-alire" style="display:none">0</span>
+          </button>
+        </li>
+        <li>
+          <button class="nav-link" data-page="admin">
+            ⚙️ Admin
+          </button>
+        </li>
+      </ul>
+
+    </div>
+  </nav>
+
+  <!-- ===== MAIN ===== -->
+  <main>
+
+    <!-- ===== PAGE ACCUEIL ===== -->
+    <section id="page-accueil" class="page active" aria-labelledby="titre-accueil">
+
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1 id="titre-accueil">Le <span class="highlight">Catalogue</span></h1>
+          <p>Découvrez notre sélection de chefs-d'œuvre littéraires</p>
+        </div>
+      </div>
+
+      <!-- Filtres par genre (générés dynamiquement) -->
+      <div class="filters-bar" role="group" aria-label="Filtrer par genre">
+        <span class="filter-label">Genre :</span>
+        <div id="filtres-genres" style="display:flex;gap:0.5rem;flex-wrap:wrap">
+          <!-- Généré par JS -->
+        </div>
+      </div>
+
+      <!-- Grille des livres -->
+      <div id="grille-livres" class="books-grid" role="list" aria-label="Liste des livres">
+        <!-- Généré par JS -->
+      </div>
+
+    </section>
+
+    <!-- ===== PAGE À LIRE ===== -->
+    <section id="page-alire" class="page" aria-labelledby="titre-alire">
+
+      <div class="page-header">
+        <div class="page-header-left">
+          <h1 id="titre-alire">Ma liste <span class="highlight">À lire</span></h1>
+          <p>Les livres que vous avez marqués pour votre prochaine lecture</p>
+        </div>
+      </div>
+
+      <!-- Statistiques -->
+      <div id="stats-alire" class="alire-stats">
+        <!-- Généré par JS -->
+      </div>
+
+      <!-- Liste des livres à lire -->
+      <div id="liste-alire" class="alire-list" role="list" aria-label="Ma liste de lecture">
+        <!-- Généré par JS -->
+      </div>
+
+    </section>
+
+    <!-- ===== PAGE ADMIN ===== -->
+    <section id="page-admin" class="page" aria-labelledby="titre-admin">
+
+      <div class="admin-header">
+        <h1 class="admin-title" id="titre-admin">⚙️ Tableau de bord <span class="highlight">Admin</span></h1>
+        <button class="btn btn-primary" onclick="reinitialiserFormulaire(); document.getElementById('admin-form-section').scrollIntoView({behavior:'smooth'})">
+          ➕ Nouveau livre
+        </button>
+      </div>
+
+      <div class="admin-warning">
+        ⚠️ Espace réservé aux administrateurs — Les modifications sont appliquées immédiatement
+      </div>
+
+      <!-- Formulaire Ajout / Modification -->
+      <div id="admin-form-section" class="admin-form-card">
+        <div class="form-card-header">
+          <h2 class="form-card-title" id="titre-form">➕ Ajouter un livre</h2>
+        </div>
+
+        <form id="form-livre" novalidate>
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label class="form-label" for="input-titre">Titre *</label>
+              <input
+                type="text"
+                id="input-titre"
+                class="form-input"
+                placeholder="Ex : Le Petit Prince"
+                required
+                aria-required="true"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-auteur">Auteur *</label>
+              <input
+                type="text"
+                id="input-auteur"
+                class="form-input"
+                placeholder="Ex : Antoine de Saint-Exupéry"
+                required
+                aria-required="true"
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-genre">Genre *</label>
+              <select id="input-genre" class="form-select" required aria-required="true">
+                <option value="" disabled selected>Sélectionner un genre</option>
+                <option value="Classique">Classique</option>
+                <option value="Science-fiction">Science-fiction</option>
+                <option value="Drame">Drame</option>
+                <option value="Fantasy">Fantasy</option>
+                <option value="Aventure">Aventure</option>
+                <option value="Policier">Policier</option>
+                <option value="Romance">Romance</option>
+                <option value="Philosophie">Philosophie</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="input-couverture">URL de la couverture</label>
+              <input
+                type="url"
+                id="input-couverture"
+                class="form-input"
+                placeholder="https://..."
+              />
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label" for="input-description">Description *</label>
+              <textarea
+                id="input-description"
+                class="form-textarea"
+                placeholder="Résumé du livre..."
+                required
+                aria-required="true"
+              ></textarea>
+            </div>
+
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">💾 Enregistrer</button>
+            <button
+              type="button"
+              id="btn-annuler-edit"
+              class="btn btn-ghost"
+              style="display:none"
+            >✕ Annuler la modification</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Tableau des livres -->
+      <div class="admin-table-card">
+        <div class="admin-table-header">
+          <h2 class="admin-table-title">📋 Catalogue complet</h2>
+          <span class="table-count" id="compte-admin">0 livres</span>
+        </div>
+        <div style="overflow-x:auto">
+          <table id="tableau-admin" class="admin-table" aria-label="Tableau de gestion des livres">
+            <thead>
+              <tr>
+                <th>Livre</th>
+                <th>Genre</th>
+                <th>Description</th>
+                <th>À lire</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Généré par JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+
+      <div class="footer-brand">
+        <div class="brand-name">Lire<span>Monde</span></div>
+        <p>Votre bibliothèque numérique personnelle. Explorez des milliers d'œuvres, gérez vos lectures et ne perdez plus jamais le fil de vos aventures littéraires.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><span data-nav="accueil">🏠 Accueil</span></li>
+          <li><span data-nav="alire">🔖 Ma liste À lire</span></li>
+          <li><span data-nav="admin">⚙️ Administration</span></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>À propos</h4>
+        <ul>
+          <li><span>ReadSphere © 2026</span></li>
+          <li><span>Projet LireMonde</span></li>
+          <li><span>Technologies : HTML · CSS · JS</span></li>
+          <li><span>API : JSON Server</span></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 LireMonde — ReadSphere. Tous droits réservés.</p>
+      <p class="footer-tagline">"Un livre est un ami qui ne trahit jamais." — Victor Hugo</p>
+    </div>
+  </footer>
+
+  <!-- ===== MODALE DÉTAILS ===== -->
+  <div
+    id="modal-overlay"
+    class="modal-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Détails du livre"
+  >
+    <div class="modal">
+      <div id="modal-contenu">
+        <!-- Généré par JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DIALOG CONFIRMATION ===== -->
+  <div
+    id="confirm-overlay"
+    class="confirm-overlay"
+    role="alertdialog"
+    aria-modal="true"
+    aria-labelledby="confirm-titre"
+  >
+    <div class="confirm-box">
+      <div class="confirm-icon">⚠️</div>
+      <h3 id="confirm-titre">Confirmer la suppression</h3>
+      <p id="confirm-message">Êtes-vous sûr de vouloir supprimer ce livre ?</p>
+      <div class="confirm-actions">
+        <button id="btn-confirmer-suppression" class="btn btn-danger">🗑️ Supprimer</button>
+        <button id="btn-annuler-suppression" class="btn btn-ghost">Annuler</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== TOASTS ===== -->
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite">
+    <!-- Généré par JS -->
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
